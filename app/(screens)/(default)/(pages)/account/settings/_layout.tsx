@@ -50,6 +50,12 @@ export default function SettingsLayout() {
           headerShown: false,
         }}
       />
+      <Stack.Screen
+        name="appearance"
+        options={{
+          headerShown: false,
+        }}
+      />
     </Stack>
   );
 }

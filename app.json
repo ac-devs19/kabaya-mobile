@@ -11,8 +11,10 @@
     "ios": {
       "supportsTablet": false,
       "infoPlist": {
-        "UIDesignRequiresCompatibility": true
-      }
+        "UIDesignRequiresCompatibility": true,
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "bundleIdentifier": "com.acdevs19.mobile"
     },
     "android": {
       "adaptiveIcon": {
@@ -53,7 +55,7 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "88dd9ff1-8399-44bf-a2e4-051135dd0482"
+        "projectId": "682a8e01-b788-4180-b3b6-7a25ea4644ec"
       }
     }
   }

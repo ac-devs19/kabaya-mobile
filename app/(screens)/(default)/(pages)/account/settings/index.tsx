@@ -6,13 +6,16 @@ import {
   ChevronRight,
   FingerprintPattern,
   LockKeyholeOpen,
+  Moon,
   User,
 } from "lucide-react-native";
 import { Pressable, ScrollView, View } from "react-native";
 import { Switch } from "@/components/ui/switch";
+import { useThemeStore } from "@/services/theme-storage";
 
 export default function Settings() {
   const { primary } = useAppColors();
+  const { theme } = useThemeStore();
 
   return (
     <ScrollView
@@ -23,7 +26,7 @@ export default function Settings() {
     >
       <View className="gap-2 py-4">
         <Text className="font-quicksand-semibold text-sm text-muted-foreground px-6">
-          PRIVACY AND SECURITY
+          Privacy & Security
         </Text>
         <Pressable
           onPress={() =>
@@ -63,6 +66,33 @@ export default function Settings() {
             </Text>
           </View>
           <Switch />
+        </Pressable>
+      </View>
+      <View className="gap-2 py-4">
+        <Text className="font-quicksand-semibold text-sm text-muted-foreground px-6">
+          Appearance
+        </Text>
+        <Pressable
+          onPress={() =>
+            router.navigate("/account/settings/appearance/dark-mode")
+          }
+          className="bg-background active:bg-secondary/80 flex-row items-center justify-between py-4 px-6"
+        >
+          <View className="flex-row items-center gap-2">
+            <Icon as={Moon} size={24} strokeWidth={1.5} />
+            <Text className="font-quicksand-semibold">Dark Mode</Text>
+          </View>
+          <View className="flex-row gap-2">
+            <Text className="font-quicksand-regular text-sm capitalize">
+              {theme === "dark" ? "On" : theme === "light" ? "Off" : "System"}
+            </Text>
+            <Icon
+              as={ChevronRight}
+              size={24}
+              color={primary}
+              strokeWidth={1.5}
+            />
+          </View>
         </Pressable>
       </View>
     </ScrollView>
