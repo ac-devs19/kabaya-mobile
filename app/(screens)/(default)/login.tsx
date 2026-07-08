@@ -10,16 +10,45 @@ import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useAuth } from "@/hooks/useAuth";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
-import { FingerprintPattern } from "lucide-react-native";
+import { FingerprintPattern, ScanFace } from "lucide-react-native";
 import * as LocalAuthentication from "expo-local-authentication";
 import { useAppColors } from "@/lib/theme";
 import { useLoader } from "@/hooks/useLoader";
 import { Icon } from "@/components/ui/icon";
+import { useEffect, useState } from "react";
 
 export default function Login() {
   const { user, login, logout } = useAuth();
   const { primary } = useAppColors();
+  const [biometricAvailable, setBiometricAvailable] = useState(false);
+  const [biometricType, setBiometricType] = useState<string | null>(null);
   const setLoader = useLoader((state) => state.setLoader);
+
+  useEffect(() => {
+    const checkBiometric = async () => {
+      const hasHardware = await LocalAuthentication.hasHardwareAsync();
+      const isEnrolled = await LocalAuthentication.isEnrolledAsync();
+      const types =
+        await LocalAuthentication.supportedAuthenticationTypesAsync();
+
+      if (hasHardware && isEnrolled) {
+        if (
+          types.includes(
+            LocalAuthentication.AuthenticationType.FACIAL_RECOGNITION,
+          )
+        ) {
+          setBiometricType("face");
+        } else if (
+          types.includes(LocalAuthentication.AuthenticationType.FINGERPRINT)
+        ) {
+          setBiometricType("fingerprint");
+        }
+        setBiometricAvailable(true);
+      }
+    };
+
+    checkBiometric();
+  }, []);
 
   const formatMobile = (num: string | undefined) => {
     if (!num) return "";
@@ -48,7 +77,12 @@ export default function Login() {
   };
 
   const handleBiometricLogin = async () => {
-    const result = await LocalAuthentication.authenticateAsync();
+    const result = await LocalAuthentication.authenticateAsync({
+      promptMessage:
+        biometricType === "face"
+          ? "Login with Face ID"
+          : "Login with Fingerprint",
+    });
 
     if (result.success) {
       setLoader(true);
@@ -101,7 +135,7 @@ export default function Login() {
           </View>
         </View>
         <View className="gap-4">
-          {user?.user_session.is_biometric === 1 && (
+          {user?.user_session.is_biometric === 1 && biometricAvailable && (
             <View className="items-center">
               <IconButton
                 onPress={handleBiometricLogin}
@@ -110,7 +144,7 @@ export default function Login() {
                 className="size-14 rounded-2xl"
               >
                 <Icon
-                  as={FingerprintPattern}
+                  as={biometricType === "face" ? ScanFace : FingerprintPattern}
                   strokeWidth={1.5}
                   size={30}
                   color={primary}

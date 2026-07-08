@@ -55,6 +55,7 @@ interface AuthContextType {
   resendOtp: () => Promise<void>;
   logout: () => Promise<void>;
   lock: () => Promise<void>;
+  biometrics: (data: any) => Promise<void>;
   setLoading: (loading: boolean) => void;
 }
 
@@ -225,6 +226,15 @@ export const AuthProvider = ({ children }: React.PropsWithChildren) => {
     }
   };
 
+  const biometrics = async (data: any) => {
+    try {
+      await axios.post("/biometrics", { ...data, device_id });
+      await getUser();
+    } catch (e) {
+      console.log(e);
+    }
+  };
+
   useEffect(() => {
     initDeviceId();
     getUser();
@@ -250,6 +260,7 @@ export const AuthProvider = ({ children }: React.PropsWithChildren) => {
         resendOtp,
         logout,
         lock,
+        biometrics,
         setLoading,
       }}
     >
