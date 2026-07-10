@@ -91,7 +91,7 @@ export default function News() {
       renderItem={({ item }) => (
         <Pressable
           onPress={() => router.navigate(`/news/article/${item.id}`)}
-          className="bg-background active:bg-secondary/80 py-4 px-5 gap-4"
+          className="bg-background active:bg-secondary/80 py-4 px-5 gap-4 border-b border-muted"
         >
           <Text className="font-quicksand-medium">
             {new Date(item.date).toLocaleDateString("en-US", {

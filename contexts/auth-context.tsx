@@ -57,6 +57,7 @@ interface AuthContextType {
   lock: () => Promise<void>;
   biometrics: (data: any) => Promise<void>;
   setLoading: (loading: boolean) => void;
+  changePassword: (data: any) => Promise<void>;
 }
 
 export const AuthContext = createContext<AuthContextType | null>(null);
@@ -235,6 +236,17 @@ export const AuthProvider = ({ children }: React.PropsWithChildren) => {
     }
   };
 
+  const changePassword = async (data: any) => {
+    setLoader(true);
+    try {
+      await axios.post("/change-password", { ...data });
+    } catch (e: any) {
+      Alert.alert("Error!", e.response?.data?.message);
+    } finally {
+      setLoader(false);
+    }
+  };
+
   useEffect(() => {
     initDeviceId();
     getUser();
@@ -262,6 +274,7 @@ export const AuthProvider = ({ children }: React.PropsWithChildren) => {
         lock,
         biometrics,
         setLoading,
+        changePassword,
       }}
     >
       {children}

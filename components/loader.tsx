@@ -7,7 +7,7 @@ export function Loader() {
 
   return (
     <Modal
-      visible={loader}
+      visible={false}
       animationType="fade"
       statusBarTranslucent
       navigationBarTranslucent
